@@ -174,9 +174,20 @@ body{
   -webkit-backdrop-filter:blur(20px) saturate(180%);
   border:1px solid var(--glass-border);border-radius:var(--radius);
   padding:16px;width:300px;color:var(--text);box-shadow:var(--glass-shadow);
+  animation:fadeInUp 0.25s ease-out;
 }
 .music-popup.show{display:block}
-.music-popup h3{color:var(--accent);font-size:0.9rem;margin-bottom:12px}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.music-popup-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.music-popup-header h3{margin-bottom:0!important}
+.music-close-btn{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--glass-hover);border:1px solid var(--glass-border);
+  color:var(--text-dim);cursor:pointer;font-size:0.85rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);line-height:1;padding:0;flex-shrink:0;
+}
+.music-close-btn:hover{background:rgba(232,168,124,0.2);color:var(--accent);border-color:var(--accent);transform:rotate(90deg)}
 .song{
   padding:10px 12px;border-radius:8px;cursor:pointer;transition:var(--transition);
   margin-bottom:4px;border:1px solid transparent;
@@ -355,7 +366,10 @@ footer a{color:var(--accent);text-decoration:none}
 
 <!-- 音乐弹窗 -->
 <div class="music-popup" id="musicPopup">
-  <h3>✦ 音乐播放器</h3>
+  <div class="music-popup-header">
+    <h3>✦ 音乐播放器</h3>
+    <button class="music-close-btn" onclick="closeMusicPopup()" title="关闭面板">✕</button>
+  </div>
   <div id="songList"></div>
   <audio id="musicPlayer" crossorigin="anonymous" preload="auto" style="display:none"></audio>
   <div class="vol-row"><span>🔊</span><input type="range" id="volSlider" min="0" max="100" value="30" oninput="setVolume(this.value)"></div>
@@ -721,11 +735,12 @@ async function playSong(idx){
   try{await audio.play()}catch(e){console.warn("播放失败:",e)}
 }
 function stopMusic(){audio.pause();audio.src="";audio.removeAttribute("src");musicPlaying=false;document.getElementById("musicBtn").classList.remove("playing");renderSongList()}
-function handleMusicBtn(){if(musicPlaying){stopMusic()}else{toggleMusicPopup()}}
+function handleMusicBtn(){if(musicPlaying){toggleMusicPopup()}else{toggleMusicPopup()}}
 function toggleMusic(){if(musicPlaying){stopMusic()}else{playSong(currentSong)}}
 function nextSong(){playSong((currentSong+1)%SONGS.length)}
 function setVolume(v){musicVol=parseInt(v);saveMusicVol(musicVol);audio.volume=musicVol/100}
 function toggleMusicPopup(){let p=document.getElementById("musicPopup");p.classList.toggle("show");renderSongList()}
+function closeMusicPopup(){document.getElementById("musicPopup").classList.remove("show")}
 function renderSongList(){
   let html="";
   SONGS.forEach((s,i)=>{let cls=i===currentSong&&musicPlaying?"song active":"song";html+=`<div class="${cls}" onclick="playSong(${i})">🎶 ${s.title}<br><small style="color:var(--text-dim)">${s.artist}</small></div>`});
