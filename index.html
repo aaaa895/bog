@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>糸守の星 ✦ 三叶的博客</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.css">
+<style>
+/* ==================== 变量 & 基础 ==================== */
+:root {
+  --twilight-purple: #6b5b9a; --twilight-pink: #d4787a; --twilight-orange: #e8a87c;
+  --glass-bg: rgba(30,20,50,0.55); --glass-border: rgba(255,255,255,0.18);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.4); --glass-hover: rgba(30,20,50,0.65);
+  --text: #ffffff; --text-dim: #d8d0f0; --accent: #e8a87c; --radius: 16px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  --card-bg: rgba(30,20,50,0.5);
+  --card-border: rgba(255,255,255,0.12);
+  --card-hover: rgba(30,20,50,0.65);
+  --sidebar-bg: rgba(20,15,40,0.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background: var(--bg-gradient);
+  background-size: cover;
+  color:var(--text);min-height:100vh;overflow-x:hidden;
+  position:relative;
+}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ==================== 布局 ==================== */
+#wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* ==================== 导航栏 ==================== */
+.glass-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--glass-bg);backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--glass-border);
+}
+.nav-inner{
+  max-width:1100px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;padding:0 24px;height:56px;
+}
+.logo{font-size:1.2rem;font-weight:700;color:var(--accent);text-decoration:none;cursor:pointer}
+.nav-links{display:flex;gap:6px}
+.nav-links a,.nav-links button{
+  color:var(--text-dim);text-decoration:none;padding:6px 14px;
+  border-radius:20px;font-size:0.88rem;transition:var(--transition);
+  background:none;border:none;cursor:pointer;font-family:inherit;
+}
+.nav-links a:hover,.nav-links button:hover,.nav-links a.active,.nav-links button.active{
+  color:var(--text);background:var(--glass-hover);
+}
+
+/* ==================== Banner ==================== */
+#banner{
+  margin-top:76px;padding:60px 0 40px;text-align:center;
+  position:relative;
+}
+#banner h1{font-size:2.2rem;font-weight:700;color:var(--text);margin-bottom:8px;text-shadow:0 2px 16px rgba(0,0,0,0.5)}
+#banner h2{font-size:1rem;font-weight:400;color:var(--text-dim);text-shadow:0 1px 8px rgba(0,0,0,0.4)}
+
+/* ==================== 内容区 ==================== */
+#content-wrap{display:flex;gap:24px;align-items:flex-start}
+#main{flex:1;min-width:0}
+
+/* ==================== 侧边栏 ==================== */
+#sidebar{
+  width:260px;flex-shrink:0;position:sticky;top:80px;
+  background:var(--sidebar-bg);backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:20px;box-shadow:var(--glass-shadow);
+}
+.sidebar-author{text-align:center;margin-bottom:16px}
+.sidebar-avatar{
+  width:86px;height:86px;border-radius:50%;margin:0 auto 10px;
+  overflow:hidden;border:2px solid var(--accent);box-shadow:0 0 16px rgba(232,168,124,0.3);
+}
+.sidebar-name{font-size:1.05rem;font-weight:700;color:var(--text)}
+.sidebar-desc{font-size:0.8rem;color:var(--text-dim);margin-top:4px;line-height:1.4}
+.sidebar-stats{
+  display:flex;justify-content:space-around;padding:12px 0;
+  border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);
+  margin-bottom:14px;
+}
+.sidebar-stat{text-align:center}
+.sidebar-stat-num{font-size:1.1rem;font-weight:700;color:var(--accent)}
+.sidebar-stat-label{font-size:0.7rem;color:var(--text-dim)}
+.sidebar-menu{margin-bottom:14px}
+.sidebar-menu a{
+  display:flex;align-items:center;gap:8px;padding:8px 12px;
+  color:var(--text-dim);text-decoration:none;border-radius:10px;
+  font-size:0.88rem;transition:var(--transition);margin-bottom:2px;
+}
+.sidebar-menu a:hover,.sidebar-menu a.active{color:var(--text);background:var(--glass-hover)}
+.sidebar-menu-icon{font-size:1.1rem;width:20px;text-align:center}
+.sidebar-social{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.sidebar-social a{
+  width:32px;height:32px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:var(--glass-hover);color:var(--text-dim);
+  text-decoration:none;font-size:0.85rem;transition:var(--transition);
+}
+.sidebar-social a:hover{color:var(--accent);transform:scale(1.1)}
+.sidebar-music-btn{
+  width:100%;padding:8px;border-radius:10px;background:var(--glass-hover);
+  border:1px solid var(--glass-border);color:var(--text);cursor:pointer;
+  font-size:0.85rem;transition:var(--transition);font-family:inherit;
+}
+.sidebar-music-btn:hover{background:var(--card-hover);color:var(--accent)}
+.sidebar-music-btn.playing{animation:musicPulse 1.5s ease-in-out infinite;border-color:var(--accent)}
+
+/* ==================== 文章卡片 ==================== */
+.post-card{
+  background:var(--card-bg);backdrop-filter:blur(12px) saturate(160%);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid var(--card-border);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:16px;cursor:pointer;
+  transition:var(--transition);box-shadow:0 4px 16px rgba(0,0,0,0.15);
+}
+.post-card:hover{background:var(--card-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+.post-card h3{font-size:1.15rem;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.4}
+.post-card .meta{font-size:0.8rem;color:var(--text-dim);margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.post-card .meta span{display:flex;align-items:center;gap:4px}
+.post-card .excerpt{font-size:0.88rem;color:var(--text-dim);line-height:1.6;margin-bottom:10px}
+.post-card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.post-card .tag{
+  padding:2px 10px;border-radius:12px;font-size:0.75rem;
+  background:rgba(232,168,124,0.15);color:var(--accent);
+  border:1px solid rgba(232,168,124,0.25);
+}
+.tag.active{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+
+/* ==================== 文章详情页 ==================== */
+.post-detail{
+  background:var(--card-bg);backdrop-filter:blur(12px) saturate(160%);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid var(--card-border);border-radius:var(--radius);
+  padding:28px 30px;box-shadow:var(--glass-shadow);
+}
+.post-detail h1{font-size:1.6rem;margin-bottom:10px;color:var(--text)}
+.post-detail .meta{font-size:0.82rem;color:var(--text-dim);margin-bottom:20px}
+.post-detail .body{font-size:0.95rem;line-height:1.8;color:var(--text)}
+.post-detail .body h2{font-size:1.25rem;margin:24px 0 12px;color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--glass-border)}
+.post-detail .body p{margin-bottom:12px}
+.post-detail .body pre{background:rgba(0,0,0,0.4);padding:14px 18px;border-radius:10px;overflow-x:auto;margin:12px 0;font-size:0.85rem}
+.post-detail .body code{background:rgba(0,0,0,0.3);padding:2px 6px;border-radius:4px;font-size:0.85rem}
+.post-detail .body pre code{background:none;padding:0}
+.post-detail .body blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:12px 0;background:rgba(232,168,124,0.08);border-radius:0 8px 8px 0;color:var(--text-dim)}
+.post-detail .body ul,.post-detail .body ol{padding-left:20px;margin:8px 0}
+.post-detail .body li{margin:4px 0}
+.post-detail .back-btn{
+  display:inline-block;margin-top:20px;padding:8px 20px;border-radius:20px;
+  background:var(--glass-hover);border:1px solid var(--glass-border);
+  color:var(--text-dim);cursor:pointer;font-size:0.85rem;transition:var(--transition);
+}
+.post-detail .back-btn:hover{color:var(--text);background:var(--card-hover)}
+
+/* ==================== 关于页 ==================== */
+.about-card{
+  background:var(--card-bg);backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid var(--card-border);border-radius:var(--radius);
+  padding:28px 30px;box-shadow:var(--glass-shadow);
+}
+.about-card h2{color:var(--accent);margin-bottom:16px}
+.about-card p{line-height:1.8;color:var(--text-dim);margin-bottom:10px}
+
+/* ==================== 音乐播放器 ==================== */
+.music-popup{
+  position:fixed;bottom:100px;right:24px;z-index:150;display:none;
+  background:var(--sidebar-bg);backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:16px;width:300px;color:var(--text);box-shadow:var(--glass-shadow);
+}
+.music-popup.show{display:block}
+.music-popup h3{color:var(--accent);font-size:0.9rem;margin-bottom:12px}
+.song{
+  padding:10px 12px;border-radius:8px;cursor:pointer;transition:var(--transition);
+  margin-bottom:4px;border:1px solid transparent;
+}
+.song:hover{background:var(--glass-hover);border-color:var(--glass-border)}
+.song.active{background:rgba(232,168,124,0.12);border-color:rgba(232,168,124,0.3);color:var(--accent)}
+.song small{font-size:0.75rem;display:block;margin-top:2px}
+.vol-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.vol-row input[type=range]{flex:1;accent-color:var(--accent)}
+
+/* ==================== 管理面板 ==================== */
+.admin-overlay{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.7);
+  display:none;align-items:center;justify-content:center;
+}
+/* ==================== 点赞 & 留言 ==================== */
+.like-section{display:flex;align-items:center;gap:8px;margin:16px 0}
+.comment-item{background:var(--card-bg);padding:10px 14px;border-radius:10px;margin-bottom:8px;border:1px solid var(--card-border)}
+.comment-author{font-weight:600;color:var(--accent);font-size:0.85rem;margin-right:10px}
+.comment-date{font-size:0.7rem;color:var(--text-dim)}
+.comment-item p{font-size:0.88rem;color:var(--text);margin-top:4px;line-height:1.5}
+.comment-form{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.comment-form input{flex:1;min-width:120px;padding:8px 12px;border-radius:8px;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text);font-family:inherit;font-size:0.85rem;outline:none}
+.comment-form .btn{padding:8px 16px;border-radius:8px;background:var(--accent);color:#1a1a3e;border:none;cursor:pointer;font-size:0.85rem;font-family:inherit;font-weight:600}
+/* ==================== 管理面板增强 ==================== */
+.admin-overlay.show{display:flex}
+.admin-panel{
+  background:var(--sidebar-bg);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:24px;width:90%;max-width:520px;max-height:85vh;overflow-y:auto;
+  color:var(--text);box-shadow:0 16px 48px rgba(0,0,0,0.5);
+}
+.admin-panel h2{color:var(--accent);margin-bottom:16px;font-size:1.1rem}
+.admin-panel input,.admin-panel textarea,.admin-panel select{
+  width:100%;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.4);
+  border:1px solid var(--glass-border);color:var(--text);font-size:0.9rem;
+  margin-bottom:10px;font-family:inherit;
+}
+.admin-panel textarea{min-height:200px;resize:vertical}
+.admin-panel label{display:block;font-size:0.85rem;color:var(--text-dim);margin-bottom:4px}
+.admin-panel .btn{background:var(--accent);color:#1a1a3e;padding:8px 20px;border-radius:20px;border:none;cursor:pointer;font-weight:600;font-size:0.88rem}
+.admin-panel .btn-ghost{background:var(--glass-hover);color:var(--text);border:1px solid var(--glass-border)}
+.admin-panel .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.admin-panel .err{color:#ff6b6b;font-size:0.8rem;margin-bottom:8px}
+.post-list-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--glass-border)}
+.post-list-item .actions{display:flex;gap:4px}
+.post-list-item .actions button{background:var(--glass-hover);color:var(--text-dim);border:1px solid var(--glass-border);padding:4px 10px;border-radius:8px;cursor:pointer;font-size:0.75rem}
+.bg-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bg-preset{width:48px;height:48px;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:var(--transition)}
+.bg-preset:hover,.bg-preset.active{border-color:var(--accent)}
+
+/* ==================== 页脚 ==================== */
+footer{
+  text-align:center;padding:30px 20px;color:var(--text-dim);font-size:0.8rem;
+  margin-top:40px;position:relative;z-index:1;
+}
+footer a{color:var(--accent);text-decoration:none}
+
+/* ==================== 响应式 ==================== */
+@media(max-width:768px){
+  #content-wrap{flex-direction:column}
+  #sidebar{width:100%;position:static;margin-bottom:20px}
+  #banner h1{font-size:1.6rem}
+  #banner{padding:40px 0 24px}
+  .post-card{padding:16px 18px}
+  .post-detail{padding:20px 22px}
+}
+
+/* ==================== 动画 ==================== */
+@keyframes musicPulse{0%,100%{box-shadow:0 0 8px rgba(232,168,124,0.3)}50%{box-shadow:0 0 20px rgba(232,168,124,0.6)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.post-card{animation:fadeIn 0.4s ease-out}
+
+/* ==================== 主题切换 ==================== */
+[data-theme="light"]{--twilight-purple:#7b6bae;--twilight-pink:#e8888a;--twilight-orange:#f0b890;--glass-bg:rgba(255,255,255,0.5);--glass-border:rgba(200,190,220,0.4);--glass-shadow:0 8px 32px rgba(0,0,0,0.08);--glass-hover:rgba(255,255,255,0.65);--text:#1e1535;--text-dim:#5a4a78;--card-bg:rgba(255,255,255,0.55);--card-border:rgba(200,190,220,0.35);--card-hover:rgba(255,255,255,0.7);--sidebar-bg:rgba(255,255,255,0.5);--accent:#c07050}
+[data-theme="light"] body{background:linear-gradient(170deg, #e8e0f0 0%, #f0e8f8 25%, #f5ecf0 50%, #f8eee8 75%, #f5e8e0 100%)}
+[data-theme="light"] body::before{background:rgba(255,255,255,0.05)}
+[data-theme="light"] .tag{background:rgba(192,112,80,0.12);color:var(--accent);border-color:rgba(192,112,80,0.25)}
+[data-theme="light"] .sidebar-music-btn{color:var(--text)}
+[data-theme="light"] .back-btn{color:var(--text);border-color:var(--glass-border)}
+.theme-btn{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:1.1rem;padding:6px 10px;border-radius:20px;transition:var(--transition)}
+.theme-btn:hover{color:var(--accent);background:var(--glass-hover)}
+/* ==================== 搜索 ==================== */
+.search-btn{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:1rem;padding:6px 10px;border-radius:20px;transition:var(--transition)}
+.search-btn:hover{color:var(--accent)}
+.search-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.6);display:none;align-items:flex-start;justify-content:center;padding-top:120px}
+.search-overlay.show{display:flex}
+.search-box{background:var(--sidebar-bg);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;width:500px;max-width:90vw;max-height:60vh;overflow-y:auto}
+.search-box input{width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--glass-border);background:var(--card-bg);color:var(--text);font-size:1rem;font-family:inherit;outline:none}
+.search-box input:focus{border-color:var(--accent)}
+.search-result{padding:12px 0;border-bottom:1px solid var(--glass-border);cursor:pointer}
+.search-result:hover{color:var(--accent)}
+.search-result h4{font-size:0.95rem;margin-bottom:4px}
+.search-result p{font-size:0.8rem;color:var(--text-dim)}
+/* ==================== 封面图 ==================== */
+.post-cover{width:200px;height:120px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.post-cover img{width:100%;height:100%;object-fit:cover}
+.post-card-wrap{display:flex;gap:16px;cursor:pointer}
+@media(max-width:768px){.post-cover{width:100%;height:150px}.post-card-wrap{flex-direction:column}}
+/* ==================== 代码高亮 ==================== */
+.post-detail pre{background:rgba(0,0,0,0.4);border-radius:10px;padding:16px;overflow-x:auto;margin:12px 0;border:1px solid var(--glass-border)}
+.post-detail code{font-family:"Fira Code","Consolas",monospace;font-size:0.85rem}
+.post-detail pre code{background:none;padding:0}
+.post-detail :not(pre)>code{background:rgba(232,168,124,0.15);color:var(--accent);padding:2px 6px;border-radius:4px;font-size:0.85em}
+/* ==================== 滚动指示 ==================== */
+.scroll-down{text-align:center;margin:-20px 0 30px;animation:bounce 2s infinite}
+.scroll-down i{font-size:1.5rem;color:var(--accent);opacity:0.7}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+/* ==================== 归档 ==================== */
+.archive-year{font-size:1.4rem;font-weight:700;color:var(--accent);margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--glass-border)}
+.archive-item{display:flex;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer}
+.archive-item:hover{color:var(--accent)}
+.archive-item .date{font-size:0.85rem;color:var(--text-dim);white-space:nowrap;min-width:70px}
+.archive-item .title{font-size:1rem}
+/* ==================== TOC ==================== */
+.toc{padding:16px;background:var(--card-bg);border-radius:var(--radius);margin-bottom:20px;border:1px solid var(--glass-border)}
+.toc h4{color:var(--accent);margin-bottom:10px;font-size:0.9rem}
+.toc a{display:block;padding:4px 0;color:var(--text-dim);font-size:0.85rem;text-decoration:none;transition:var(--transition)}
+.toc a:hover{color:var(--accent)}
+.toc .toc-h3{padding-left:16px}
+
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<!-- 导航栏 -->
+<nav class="glass-nav">
+  <div class="nav-inner">
+    <a class="logo" onclick="navTo('home')">✦ 糸守の星</a>
+    <div class="nav-links">
+      <a onclick="navTo('home')" id="navHome" class="active">首页</a>
+      <a onclick="navTo('about')" id="navAbout">关于</a>
+      <button class="search-btn" onclick="openSearch()" title="搜索"><i class="fas fa-search"></i></button>
+        <button class="theme-btn" onclick="toggleTheme()" title="切换主题"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <button onclick="openAdmin()">⚙</button>
+    </div>
+  </div>
+</nav>
+
+<div id="wrap">
+  <!-- Banner -->
+  <div id="banner">
+    <h1>✦ 糸守の星</h1>
+    <h2 id="bannerSub">黄昏之时，就能见到不可思议的人</h2>
+  </div>
+
+  <!-- 内容区 -->
+  <div id="content-wrap">
+    <div id="main"></div>
+    <aside id="sidebar">
+      <div class="sidebar-author">
+        <div class="sidebar-avatar" id="sidebarAvatar"><video src="avatar.mp4" autoplay loop muted playsinline style="width:100%;height:100%;border-radius:50%;object-fit:cover"></video></div>
+        <div class="sidebar-name">三叶の博客</div>
+        <div class="sidebar-desc">分享技术心得与生活感悟<br>「君の名は。」</div>
+      </div>
+      <div class="sidebar-stats">
+        <div class="sidebar-stat"><div class="sidebar-stat-num" id="statPosts">3</div><div class="sidebar-stat-label">文章</div></div>
+        <div class="sidebar-stat"><div class="sidebar-stat-num" id="statTags">5</div><div class="sidebar-stat-label">标签</div></div>
+        <div class="sidebar-stat"><div class="sidebar-stat-num">✦</div><div class="sidebar-stat-label">糸守</div></div>
+      </div>
+      <div class="sidebar-menu">
+        <a onclick="navTo('home')" id="sideHome" class="active"><span class="sidebar-menu-icon">🏠</span> 首页</a>
+        <a onclick="navTo('about')" id="sideAbout"><span class="sidebar-menu-icon">💫</span> 关于</a>
+        <a onclick="openAdmin()"><span class="sidebar-menu-icon">⚙</span> 管理</a>
+      </div>
+      <div class="sidebar-social">
+        <a href="#" target="_blank" rel="noopener" title="GitHub">⌨</a>
+        <a href="#" target="_blank" rel="noopener" title="RSS">📡</a>
+        <a href="#" target="_blank" rel="noopener" title="Email">✉</a>
+      </div>
+      <button class="sidebar-music-btn" id="musicBtn" onclick="handleMusicBtn()">🎵 音乐</button>
+    </aside>
+  </div>
+</div>
+
+<!-- 音乐弹窗 -->
+<div class="music-popup" id="musicPopup">
+  <h3>✦ 音乐播放器</h3>
+  <div id="songList"></div>
+  <audio id="musicPlayer" crossorigin="anonymous" preload="auto" style="display:none"></audio>
+  <div class="vol-row"><span>🔊</span><input type="range" id="volSlider" min="0" max="100" value="30" oninput="setVolume(this.value)"></div>
+</div>
+
+<!-- 搜索弹窗 -->
+<div class="search-overlay" id="searchOverlay"><div class="search-box"><input type="text" id="searchInput" placeholder="搜索文章..." oninput="doSearch()"><div id="searchResults"></div></div></div>
+
+<!-- 管理面板 -->
+<div class="admin-overlay" id="adminOverlay"><div class="admin-panel" id="adminPanel"></div></div>
+
+<footer>
+  <p>✦ 糸守の星 &copy; 2026 · Powered by <a href="#">Mitsuha</a> · 君の名は。</p>
+</footer>
+
+<script>
+// ==================== 数据 ====================
+const DEFAULT_POSTS = [
+  {id:1,date:"2026-07-28",title:"Python 异步编程入门：从回调到 async/await",
+   cover:"",excerpt:"从最早的回调函数，到生成器协程，再到原生的 async/await 语法，Python 的异步编程越来越优雅。",
+   tags:["Python","异步","后端"],
+   body:'<p>异步编程是现代 Python 开发中不可或缺的技能。</p><h2>为什么需要异步？</h2><p>在 Web 开发中，大部分时间都花在等待 I/O 上。异步代码可以在等待时切换去处理其他任务。</p><h2>async/await 基础</h2><pre><code>import asyncio\n\nasync def fetch_data():\n    await asyncio.sleep(1)\n    return {"name": "糸守"}\n\nasync def main():\n    result = await fetch_data()\n    print(result)\n\nasyncio.run(main())</code></pre><blockquote>异步编程的核心思想：不要让 CPU 等待，让它去做别的事情。</blockquote><h2>小结</h2><p>掌握 async/await 后，你可以用同步的写法获得异步的性能。</p>'},
+  {id:2,date:"2026-07-20",title:"CSS 毛玻璃效果完全指南",
+   excerpt:"backdrop-filter 让毛玻璃效果变得简单。本文从基础到进阶，带你掌握所有细节。",
+   tags:["CSS","前端","UI设计"],
+   body:'<p>毛玻璃（Glassmorphism）是近年来最流行的 UI 设计趋势之一。</p><h2>基础实现</h2><pre><code>.glass {\n  background: rgba(255,255,255,0.08);\n  backdrop-filter: blur(20px) saturate(180%);\n  border: 1px solid rgba(255,255,255,0.15);\n  border-radius: 16px;\n}</code></pre><h2>关键要素</h2><p>好的毛玻璃效果需要四个要素：半透明背景、模糊、饱和度增强、细边框。</p><blockquote>毛玻璃不是简单的透明，而是对背景的重新诠释。</blockquote>'},
+  {id:3,date:"2026-07-15",title:"前端性能优化实战：从 5s 到 0.5s",
+   excerpt:"一次完整的性能优化记录，从 Lighthouse 评分 45 到 98 的蜕变之路。",
+   tags:["前端","性能","JavaScript"],
+   body:'<p>网站加载速度直接影响用户体验和转化率。</p><h2>诊断工具</h2><p>使用 Lighthouse、WebPageTest 和 Chrome DevTools Performance 面板。</p><h2>关键优化</h2><ul><li>图片懒加载 + WebP 格式</li><li>代码分割与 Tree Shaking</li><li>CDN 与浏览器缓存策略</li><li>关键 CSS 内联</li></ul><blockquote>性能优化是持续的过程，不是一次性的工作。</blockquote>'},
+];
+let posts = JSON.parse(localStorage.getItem("mitsuha_posts")||"null")||[...DEFAULT_POSTS];
+let currentPage = "home", currentPostId = null, currentFilter = null;
+
+function savePosts(){localStorage.setItem("mitsuha_posts",JSON.stringify(posts));updateStats()}
+function updateStats(){
+  let tags=new Set();posts.forEach(p=>p.tags.forEach(t=>tags.add(t)));
+  document.getElementById("statPosts").textContent=posts.length;
+  document.getElementById("statTags").textContent=tags.size;
+}
+
+// ==================== 导航 ====================
+function navTo(page,postId){
+  currentPage=page;currentPostId=postId||null;
+  document.querySelectorAll(".nav-links a,.sidebar-menu a").forEach(e=>e.classList.remove("active"));
+  let navId="nav"+page.charAt(0).toUpperCase()+page.slice(1);
+  let navEl=document.getElementById(navId);if(navEl)navEl.classList.add("active");
+  let sideEl=document.getElementById("side"+page.charAt(0).toUpperCase()+page.slice(1));
+  if(sideEl)sideEl.classList.add("active");
+  render();
+}
+function render(){
+  let main=document.getElementById("main");
+  if(currentPage==="post"&&currentPostId){
+    let p=posts.find(x=>x.id===currentPostId);if(!p){navTo("home");return}
+    let tagsHtml=p.tags.map(t=>`<span class="tag">${t}</span>`).join(" ");
+    let readingTime=Math.max(1,Math.ceil(p.body.replace(/<[^>]*>/g,"").length/500));
+    main.innerHTML=`<div class="post-detail">
+      ${p.cover?`<div class="post-cover" style="width:100%;height:240px;margin-bottom:20px"><img src="${p.cover}" style="width:100%;height:100%;object-fit:cover;border-radius:10px"></div>`:""}
+      <h1>${p.title}</h1>
+      <div class="meta">📅 ${p.date} · ⏱ ${readingTime} 分钟 · ${tagsHtml}</div>
+      ${generateTOC(p.body)}
+      <div class="body">${p.body}</div>
+      <div class="like-section" style="display:flex;align-items:center;gap:8px;margin:16px 0">
+        <span id="likeBtn${p.id}" style="cursor:pointer;font-size:1.5rem" onclick="toggleLike(${p.id})">${isLiked(p.id)?"❤️":"🤍"}</span>
+        <span style="font-size:0.9rem;color:var(--text-dim)">${getLikeCount(p.id)}</span>
+      </div>
+      <div id="comments${p.id}"></div>
+      <button class="back-btn" onclick="navTo('home')">← 返回首页</button>
+    </div></div>`;
+    setTimeout(highlightCode,100);
+  }else if(currentPage==="about"){
+    main.innerHTML=`<div class="about-card">
+      <h2>💫 关于</h2>
+      ${siteSettings.about.split("\n").map(l=>`<p>${l}</p>`).join("")}
+    </div></div>`;
+  }else{
+    let tags=[...new Set(posts.flatMap(p=>p.tags))];
+    let html='<div class="tag-filter" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;justify-content:center">';
+(t=>{html+=`<span class="tag${currentFilter===t?' active':''}" style="cursor:pointer" onclick="filterPosts('${t}')">${t}</span>`});
+    html+='</div>';
+    html+=posts.map(p=>{
+      let readingTime=Math.max(1,Math.ceil(p.body.replace(/<[^>]*>/g,"").length/500));
+      return `<div class="post-card-wrap" onclick="navTo('post',${p.id})">
+      ${p.cover?`<div class="post-cover"><img src="${p.cover}"></div>`:""}
+      <div class="post-card" style="flex:1;margin-bottom:0">
+        <h3>${p.title}</h3>
+        <div class="meta"><span>📅 ${p.date}</span><span>⏱ ${readingTime} 分钟</span></div>
+        <div class="excerpt">${p.excerpt}</div>
+        <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+      </div></div>`;
+    }).join("");
+    main.innerHTML=html;
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(currentPage==="post"&&currentPostId){renderComments(currentPostId)}
+}
+function filterPosts(tag){
+  currentFilter=tag;
+  if(!tag){posts=JSON.parse(localStorage.getItem("mitsuha_posts")||"null")||[...DEFAULT_POSTS]}
+  else{let all=JSON.parse(localStorage.getItem("mitsuha_posts")||"null")||[...DEFAULT_POSTS];posts=all.filter(p=>p.tags.includes(tag))}
+  render();
+  setTimeout(()=>{posts=JSON.parse(localStorage.getItem("mitsuha_posts")||"null")||[...DEFAULT_POSTS]},0);
+}
+
+// ==================== 站点设置 ====================
+let siteSettings=loadSiteSettings();
+function loadSiteSettings(){
+  try{let s=JSON.parse(localStorage.getItem("mitsuha_site")||"{}");
+  return {
+    avatar:s.avatar||"avatar.mp4",
+    name:s.name||"三叶の博客",
+    about:s.about||"欢迎来到「糸守の星」—— 一个记录技术心得与生活感悟的个人博客。\n这里会分享 Python、前端开发、UI 设计等方面的学习笔记。\n「黄昏之时，就能见到不可思议的人。」",
+    github:s.github||"",
+    rss:s.rss||"",
+    email:s.email||"",
+  }}catch(e){return {avatar:"avatar.mp4",name:"三叶の博客",about:"",github:"",rss:"",email:""}}
+}
+function saveSiteSettings(){localStorage.setItem("mitsuha_site",JSON.stringify(siteSettings))}
+
+// ==================== 点赞系统 ====================
+function loadLikes(){try{return JSON.parse(localStorage.getItem("mitsuha_likes")||"{}")}catch(e){return{}}}
+function saveLikes(likes){localStorage.setItem("mitsuha_likes",JSON.stringify(likes))}
+function getLikeCount(postId){let likes=loadLikes();return likes[postId]?likes[postId].length:0}
+function toggleLike(postId){
+  let likes=loadLikes();
+  if(!likes[postId])likes[postId]=[];
+  let key="liked_"+postId;
+  if(localStorage.getItem(key)){
+    localStorage.removeItem(key);
+    likes[postId]=likes[postId].filter(id=>id!==key);
+  }else{
+    localStorage.setItem(key,"1");
+    likes[postId].push(key);
+  }
+  saveLikes(likes);
+  renderLikeBtn(postId);
+}
+function isLiked(postId){return !!localStorage.getItem("liked_"+postId)}
+function renderLikeBtn(postId){
+  let el=document.getElementById("likeBtn"+postId);
+  if(el){el.innerHTML=isLiked(postId)?"❤️":"🤍";el.nextElementSibling.textContent=getLikeCount(postId)}
+}
+
+// ==================== 留言系统 ====================
+function loadComments(){try{return JSON.parse(localStorage.getItem("mitsuha_comments")||"{}")}catch(e){return{}}}
+function saveComments(comments){localStorage.setItem("mitsuha_comments",JSON.stringify(comments))}
+function addComment(postId){
+  let input=document.getElementById("commentInput"+postId);
+  let name=document.getElementById("commentName"+postId);
+  let text=input.value.trim();
+  if(!text){alert("请输入留言内容");return}
+  let comments=loadComments();
+  if(!comments[postId])comments[postId]=[];
+  comments[postId].push({
+    name:name.value.trim()||"匿名",
+    text:text,
+    date:new Date().toISOString().slice(0,16).replace("T"," ")
+  });
+  saveComments(comments);
+  input.value="";
+  renderComments(postId);
+}
+function renderComments(postId){
+  let el=document.getElementById("comments"+postId);
+  if(!el)return;
+  let comments=loadComments();
+  let list=comments[postId]||[];
+  let html='<h3>💬 留言 ('+list.length+')</h3>';
+  list.forEach((c,i)=>{
+    html+=`<div class="comment-item"><span class="comment-author">${escHtml(c.name)}</span><span class="comment-date">${c.date}</span><p>${escHtml(c.text)}</p></div></div>`;
+  });
+  html+=`<div class="comment-form"><input type="text" id="commentName${postId}" placeholder="你的名字（选填）" style="flex:1;min-width:0"><input type="text" id="commentInput${postId}" placeholder="写留言..." style="flex:2;min-width:0"><button class="btn" onclick="addComment(${postId})">发送</button></div></div>`;
+  el.innerHTML=html;
+}
+
+// ==================== 管理面板 ====================
+let adminPassword=localStorage.getItem("mitsuha_admin_pw")||"";
+let adminEditingId=null;
+function openAdmin(){
+  if(adminPassword){
+    document.getElementById("adminOverlay").classList.add("show");
+    document.getElementById("adminPanel").innerHTML='<h2>🔐 管理员登录</h2><input type="password" id="pwInput" placeholder="请输入密码"><div class="err" id="pwError"></div><div class="btn-row"><button class="btn" onclick="checkPassword()">登录</button><button class="btn btn-ghost" onclick="closeAdmin()">取消</button></div>';
+  }else{
+    document.getElementById("adminOverlay").classList.add("show");
+    document.getElementById("adminPanel").innerHTML='<h2>🔐 首次设置密码</h2><input type="password" id="pwInput" placeholder="设置密码（至少4位）"><input type="password" id="pwConfirm" placeholder="确认密码"><div class="err" id="pwError"></div><div class="btn-row"><button class="btn" onclick="setupPassword()">设置</button><button class="btn btn-ghost" onclick="closeAdmin()">取消</button></div>';
+  }
+}
+function closeAdmin(){document.getElementById("adminOverlay").classList.remove("show");adminEditingId=null}
+function setupPassword(){
+  let pw=document.getElementById("pwInput").value,cf=document.getElementById("pwConfirm").value,err=document.getElementById("pwError");
+  if(!pw||pw.length<4){err.textContent="密码至少4位";return}
+  if(pw!==cf){err.textContent="两次密码不一致";return}
+  adminPassword=pw;localStorage.setItem("mitsuha_admin_pw",pw);showAdminPanel();
+}
+function checkPassword(){
+  let pw=document.getElementById("pwInput").value;
+  if(pw===adminPassword){showAdminPanel()}else{document.getElementById("pwError").textContent="密码错误"}
+}
+function showAdminPanel(){
+  let tabs=[
+    {id:"posts",label:"文章管理",active:true},
+    {id:"editor",label:adminEditingId?"编辑文章":"新建文章",active:false},
+    {id:"bg",label:"背景设置",active:false},
+    {id:"settings",label:"站点设置",active:false},
+  ];
+  let html='<h2>⚙ 管理面板</h2><div class="btn-row" style="margin-bottom:14px">';
+  tabs.forEach(t=>{html+=`<button class="btn ${t.active?'':'btn-ghost'}" onclick="showAdminTab('${t.id}')">${t.label}</button>`});
+  html+='<button class="btn btn-ghost" onclick="closeAdmin()">关闭</button></div>';
+  html+='<div id="adminTabContent"></div>';
+  document.getElementById("adminPanel").innerHTML=html;
+  showAdminTab("posts");
+}
+function showAdminTab(tab){
+  let content=document.getElementById("adminTabContent");
+  if(tab==="posts"){
+    content.innerHTML='<div class="btn-row"><button class="btn" onclick="showAdminTab(\'editor\')">+ 新建文章</button></div>';
+    posts.forEach(p=>{
+      content.innerHTML+=`<div class="post-list-item"><span>${p.title}</span><div class="actions"><button onclick="editPost(${p.id})">编辑</button><button onclick="deletePost(${p.id})">删除</button></div></div></div>`;
+    });
+  }else if(tab==="editor"){
+    let p=adminEditingId?posts.find(x=>x.id===adminEditingId):null;
+    let title=p?p.title:"",excerpt=p?p.excerpt:"",body=p?p.body:"",tagsStr=p?p.tags.join(","):"";
+    content.innerHTML=`
+      <label>标题</label><input type="text" id="edTitle" value="${escAttr(title)}">
+      <label>摘要</label><input type="text" id="edExcerpt" value="${escAttr(excerpt)}">
+      <label>标签（逗号分隔）</label><input type="text" id="edTags" value="${escAttr(tagsStr)}">
+      <label>正文（支持HTML）</label><textarea id="edBody">${escHtml(body)}</textarea>
+      <div class="btn-row"><button class="btn" onclick="savePost()">保存</button><button class="btn btn-ghost" onclick="showAdminTab('posts')">取消</button></div></div>`;
+  }else if(tab==="bg"){
+    content.innerHTML=`<h3 style="color:var(--accent);margin-bottom:10px">背景设置</h3>
+      <label>自定义背景图片URL</label><input type="text" id="bgUrl" placeholder="https://..." value="${loadBg().value||''}">
+      <div class="btn-row"><button class="btn" onclick="applyCustomBg()">应用</button><button class="btn btn-ghost" onclick="resetBg()">重置默认</button></div>
+      <p style="font-size:0.75rem;color:var(--text-dim);margin-top:8px">提示：输入图片URL后点击应用，留空并点击重置恢复默认壁纸</p>`;
+  }else if(tab==="settings"){
+    showSiteConfig();
+  }
+}
+function escHtml(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function escAttr(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}
+function editPost(id){adminEditingId=id;showAdminTab("editor")}
+function deletePost(id){if(confirm("确定删除？")){posts=posts.filter(p=>p.id!==id);savePosts();render();showAdminTab("posts")}}
+function savePost(){
+  let title=document.getElementById("edTitle").value.trim();
+  let excerpt=document.getElementById("edExcerpt").value.trim();
+  let body=document.getElementById("edBody").value;
+  let tags=document.getElementById("edTags").value.split(",").map(t=>t.trim()).filter(Boolean);
+  if(!title||!body){alert("标题和正文不能为空");return}
+  if(adminEditingId){
+    let p=posts.find(x=>x.id===adminEditingId);
+    if(p){p.title=title;p.excerpt=excerpt;p.body=body;p.tags=tags}
+  }else{
+    let newId=posts.length?Math.max(...posts.map(p=>p.id))+1:1;
+    posts.push({id:newId,date:new Date().toISOString().slice(0,10),title,excerpt:excerpt||body.replace(/<[^>]*>/g,"").slice(0,100),tags,body});
+  }
+  savePosts();adminEditingId=null;render();showAdminTab("posts");
+}
+
+function showSiteConfig(){
+    let s=siteSettings;
+    let content=document.getElementById("adminTabContent");
+    content.innerHTML=`<h3 style="color:var(--accent);margin-bottom:10px">站点设置</h3>
+      <label>头像（emoji或URL）</label><input type="text" id="setAvatar" value="${escAttr(s.avatar)}" placeholder="avatar.mp4">
+      <label>站点名称</label><input type="text" id="setName" value="${escAttr(s.name)}">
+      <label>关于内容（支持换行）</label><textarea id="setAbout">${escHtml(s.about)}</textarea>
+      <label>GitHub 链接</label><input type="text" id="setGithub" value="${escAttr(s.github)}" placeholder="https://github.com/...">
+      <label>RSS 链接</label><input type="text" id="setRss" value="${escAttr(s.rss)}" placeholder="https://...">
+      <label>Email</label><input type="text" id="setEmail" value="${escAttr(s.email)}" placeholder="mailto:...">
+      <div class="btn-row"><button class="btn" onclick="saveSiteConfig()">保存</button><button class="btn btn-ghost" onclick="showAdminTab('posts')">取消</button></div></div>`;
+  }
+function saveSiteConfig(){
+  siteSettings.avatar=document.getElementById("setAvatar").value.trim()||"avatar.mp4";
+  siteSettings.name=document.getElementById("setName").value.trim()||"三叶の博客";
+  siteSettings.about=document.getElementById("setAbout").value;
+  siteSettings.github=document.getElementById("setGithub").value.trim();
+  siteSettings.rss=document.getElementById("setRss").value.trim();
+  siteSettings.email=document.getElementById("setEmail").value.trim();
+  saveSiteSettings();
+  updateSiteInfo();
+  alert("站点设置已保存！");
+  showAdminTab("posts");
+}
+function updateSiteInfo(){
+  let s=siteSettings;
+  let avatarEl=document.getElementById("sidebarAvatar");
+  let nameEl=document.getElementById("sidebarName");
+  let aboutEl=document.getElementById("sidebarAbout");
+  if(avatarEl){if(s.avatar.endsWith(".mp4")||s.avatar.endsWith(".webm")){avatarEl.innerHTML=`<video src="${s.avatar}" autoplay loop muted playsinline style="width:100%;height:100%;border-radius:50%;object-fit:cover"></video>`}else if(s.avatar.startsWith("http")){avatarEl.innerHTML=`<img src="${s.avatar}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`}else{avatarEl.textContent=s.avatar}}
+  if(nameEl)nameEl.textContent=s.name;
+  if(aboutEl)aboutEl.textContent=s.about.split("\n")[0]||"";
+  // 更新社交链接
+  let socialLinks=document.querySelectorAll(".sidebar-social a");
+  if(socialLinks[0]) socialLinks[0].href = s.github || "#";
+  if(socialLinks[1]) socialLinks[1].href = s.rss || "#";
+  if(socialLinks[2]){
+    let email = s.email || "";
+    socialLinks[2].href = email ? (email.startsWith("mailto:") ? email : "mailto:"+email) : "#";
+  }
+}
+
+// ==================== 背景管理 ====================
+function loadBg(){try{return JSON.parse(localStorage.getItem("mitsuha_bg"))||{}}catch(e){return{}}}
+function saveBg(bg){localStorage.setItem("mitsuha_bg",JSON.stringify(bg))}
+function applyBg(bg){
+  if(!bg.type||bg.type==="default"){
+    document.body.style.backgroundImage="url(bg.jpg)";
+    document.body.style.backgroundSize="cover";
+    document.body.style.backgroundPosition="center";
+    document.body.style.backgroundAttachment="fixed";
+  }else if(bg.type==="custom"){
+    document.body.style.backgroundImage=`url(${bg.value})`;
+    document.body.style.backgroundSize="cover";
+    document.body.style.backgroundPosition="center";
+    document.body.style.backgroundAttachment="fixed";
+  }
+}
+applyBg(loadBg());
+function applyCustomBg(){
+  let url=document.getElementById("bgUrl").value.trim();
+  if(url){saveBg({type:"custom",value:url});applyBg({type:"custom",value:url})}
+  else{resetBg()}
+}
+function resetBg(){saveBg({type:"default"});applyBg({type:"default"});document.getElementById("bgUrl").value="";showAdminTab("bg")}
+
+// ==================== 音乐播放器 ====================
+const API_BASE = "https://api.injahow.cn/meting/?server=netease&type=url&id=";
+const SONGS = [
+  // 君の名は OST
+  {title:"夢灯籠",artist:"RADWIMPS",id:"426881480"},
+  {title:"前前前世",artist:"RADWIMPS",id:"426881487"},
+  {title:"スパークル",artist:"RADWIMPS",id:"426881503"},
+  {title:"なんでもないや",artist:"RADWIMPS",id:"426881506"},
+  {title:"Sacred Play Secret Place",artist:"Matryoshka",id:"501468000"},
+  // Spotify Coffeehouse
+  {title:"The Night We Met",artist:"Lord Huron",id:"2691123316"},
+  {title:"Anchor",artist:"Novo Amor",id:"480769623"},
+  {title:"Rosyln",artist:"Bon Iver",id:"1344618077"},
+  {title:"Bloom",artist:"The Paper Kites",id:"27848769"},
+  {title:"Cherry Wine (Live)",artist:"Hozier",id:"29414572"},
+  {title:"Like Real People Do",artist:"Hozier",id:"29414569"},
+  {title:"Holocene",artist:"Bon Iver",id:"16649909"},
+  {title:"We'll Never Have Sex",artist:"Leith Ross",id:"1931536776"},
+  {title:"Ceilings (Remix)",artist:"Lizzy McAlpine",id:"2682016210"},
+  {title:"Stick Season",artist:"Noah Kahan",id:"1989318036"},
+];
+let currentSong=0, musicPlaying=false, musicVol=30;
+function loadMusicVol(){try{return parseInt(localStorage.getItem("mitsuha_vol"))||30}catch(e){return 30}}
+function saveMusicVol(v){localStorage.setItem("mitsuha_vol",v)}
+musicVol=loadMusicVol();
+const audio=document.getElementById("musicPlayer");
+audio.volume=musicVol/100;
+audio.addEventListener("ended",()=>{nextSong()});
+audio.addEventListener("play",()=>{musicPlaying=true;document.getElementById("musicBtn").classList.add("playing");renderSongList()});
+audio.addEventListener("pause",()=>{musicPlaying=false;document.getElementById("musicBtn").classList.remove("playing");renderSongList()});
+audio.addEventListener("error",()=>{console.warn("播放失败，尝试下一首");nextSong()});
+
+async function playSong(idx){
+  currentSong=idx;
+  const apiUrl=API_BASE+SONGS[idx].id;
+  let directUrl=apiUrl;
+  try{const resp=await fetch(apiUrl,{redirect:"manual"});if(resp.status>=300&&resp.status<400){const loc=resp.headers.get("location");if(loc)directUrl=loc}}catch(e){}
+  audio.src=directUrl;audio.load();
+  try{await audio.play()}catch(e){console.warn("播放失败:",e)}
+}
+function stopMusic(){audio.pause();audio.src="";audio.removeAttribute("src");musicPlaying=false;document.getElementById("musicBtn").classList.remove("playing");renderSongList()}
+function handleMusicBtn(){if(musicPlaying){stopMusic()}else{toggleMusicPopup()}}
+function toggleMusic(){if(musicPlaying){stopMusic()}else{playSong(currentSong)}}
+function nextSong(){playSong((currentSong+1)%SONGS.length)}
+function setVolume(v){musicVol=parseInt(v);saveMusicVol(musicVol);audio.volume=musicVol/100}
+function toggleMusicPopup(){let p=document.getElementById("musicPopup");p.classList.toggle("show");renderSongList()}
+function renderSongList(){
+  let html="";
+  SONGS.forEach((s,i)=>{let cls=i===currentSong&&musicPlaying?"song active":"song";html+=`<div class="${cls}" onclick="playSong(${i})">🎶 ${s.title}<br><small style="color:var(--text-dim)">${s.artist}</small></div>`});
+  html+=`<div class="song" style="text-align:center;color:var(--accent);cursor:pointer" onclick="stopMusic()">⏹ 停止播放</div></div>`;
+  document.getElementById("songList").innerHTML=html;
+  document.getElementById("volSlider").value=musicVol;
+}
+
+// ==================== 星空动画 ====================
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d");
+let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener("resize",resize);
+const stars=Array.from({length:150},()=>({x:Math.random()*2000,y:Math.random()*2000,r:Math.random()*1.5+0.3,base:Math.random()*0.4+0.2,speed:Math.random()*0.015+0.003,phase:Math.random()*Math.PI*2}));
+let meteors=[];
+function spawnMeteor(){meteors.push({x:Math.random()*W,y:Math.random()*H*0.4,len:Math.random()*70+30,speed:Math.random()*5+3,life:1,decay:Math.random()*0.012+0.006})}
+function drawStars(t){
+  ctx.clearRect(0,0,W,H);
+  const cx=W*0.78,cy=H*0.15;
+  const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,50);
+  grad.addColorStop(0,"rgba(255,240,200,0.8)");grad.addColorStop(0.3,"rgba(232,168,124,0.3)");grad.addColorStop(0.7,"rgba(107,91,154,0.08)");grad.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(cx,cy,50,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-0.5);
+  const tail=ctx.createLinearGradient(0,0,-150,0);
+  tail.addColorStop(0,"rgba(232,168,124,0.5)");tail.addColorStop(0.5,"rgba(107,91,154,0.15)");tail.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=tail;ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(-150,-16);ctx.lineTo(-150,10);ctx.closePath();ctx.fill();ctx.restore();
+  stars.forEach(s=>{let alpha=s.base+Math.sin(t*0.001+s.phase)*0.3;ctx.fillStyle=`rgba(255,255,255,${alpha})`;ctx.beginPath();ctx.arc(s.x%W,s.y%H,s.r,0,Math.PI*2);ctx.fill()});
+  meteors.forEach(m=>{m.x+=m.speed;m.y+=m.speed*0.4;m.life-=m.decay;ctx.strokeStyle=`rgba(255,240,200,${m.life})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-m.len*0.3,m.y-m.len*0.1);ctx.stroke()});
+  meteors=meteors.filter(m=>m.life>0);
+  if(Math.random()<0.02)spawnMeteor();
+}
+function animate(t){drawStars(t);requestAnimationFrame(animate)}
+requestAnimationFrame(animate);
+
+// ==================== 初始化 ====================
+document.addEventListener("DOMContentLoaded",()=>{navTo("home");renderSongList();updateStats()});
+
+// ==================== 主题切换 ====================
+function toggleTheme(){
+  let html=document.documentElement,theme=html.getAttribute("data-theme");
+  let newTheme=theme==="light"?"dark":"light";
+  html.setAttribute("data-theme",newTheme);
+  localStorage.setItem("mitsuha_theme",newTheme);
+  document.getElementById("themeIcon").className=newTheme==="dark"?"fas fa-moon":"fas fa-sun";
+}
+(function(){
+  let t=localStorage.getItem("mitsuha_theme")||"dark";
+  document.documentElement.setAttribute("data-theme",t);
+  document.getElementById("themeIcon").className=t==="dark"?"fas fa-moon":"fas fa-sun";
+})();
+
+// ==================== 搜索 ====================
+function openSearch(){
+  let o=document.getElementById("searchOverlay");
+  o.classList.toggle("show");
+  if(o.classList.contains("show")){
+    document.getElementById("searchInput").focus();
+    doSearch();
+  }
+}
+function closeSearch(){
+  document.getElementById("searchOverlay").classList.remove("show");
+}
+function doSearch(){
+  let q=document.getElementById("searchInput").value.toLowerCase().trim();
+  let results=document.getElementById("searchResults");
+  if(!q){results.innerHTML="";return}
+  let matched=posts.filter(p=>p.title.toLowerCase().includes(q)||p.excerpt.toLowerCase().includes(q)||p.tags.some(t=>t.toLowerCase().includes(q)));
+  if(matched.length===0){results.innerHTML='<p style="color:var(--text-dim);padding:20px;text-align:center">未找到相关文章</p>';return}
+  results.innerHTML=matched.map(p=>`<div class="search-result" onclick="navTo('post',${p.id});closeSearch()"><h4>${p.title}</h4><p>${p.excerpt.substring(0,80)}...</p></div>`).join("");
+}
+document.getElementById("searchOverlay").addEventListener("click",function(e){if(e.target===this)closeSearch()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==="k"){e.preventDefault();openSearch()}});
+
+// ==================== 封面图 ====================
+function hasCover(p){return p.cover&&p.cover.length>0}
+
+// ==================== 代码高亮 ====================
+function highlightCode(){
+  if(typeof hljs==="undefined"){setTimeout(highlightCode,200);return}
+  document.querySelectorAll(".post-detail pre code").forEach(b=>{hljs.highlightElement(b)});
+}
+
+// ==================== 归档 ====================
+function renderArchive(){
+  let main=document.getElementById("main");
+  let grouped={};
+  posts.forEach(p=>{let y=p.date.substring(0,4);if(!grouped[y])grouped[y]=[];grouped[y].push(p)});
+  let years=Object.keys(grouped).sort().reverse();
+  let html='<h2 style="margin-bottom:20px;color:var(--accent)">📅 文章归档</h2>';
+  years.forEach(y=>{
+    html+=`<div class="archive-year">${y}</div></div>`;
+    grouped[y].forEach(p=>{html+=`<div class="archive-item" onclick="navTo('post',${p.id})"><span class="date">${p.date.substring(5)}</span><span class="title">${p.title}</span></div>`});
+  });
+  main.innerHTML=html;
+}
+
+// ==================== TOC ====================
+function generateTOC(body){
+  let headings=body.match(/<h([23])[^>]*>(.*?)<\/h[23]>/gi)||[];
+  if(headings.length<2)return"";
+  let toc='<div class="toc"><h4><i class="fas fa-list"></i> 目录</h4>';
+  headings.forEach(h=>{
+    let level=h.match(/<h([23])/i)[1];
+    let text=h.replace(/<[^>]*>/g,"");
+    let id=text.replace(/\s+/g,"-").replace(/[^\w\u4e00-\u9fff-]/g,"");
+    toc+=`<a href="#${id}" class="toc-h${level}">${text}</a>`;
+  });
+  toc+="</div>";
+  return toc;
+}
+
+// ==================== 子标题打字机 ====================
+const subtitles=["黄昏之时，就能见到不可思议的人","重要的人，不想忘记的人","不管你在世界的哪里，我都会去见你","从你的前前前世开始，我就一直在寻找着你"];
+let subIdx=0,subChar=0,subDeleting=false;
+function typeSubtitle(){
+  let el=document.getElementById("bannerSub");
+  if(!el)return;
+  let t=subtitles[subIdx];
+  if(subDeleting){el.textContent=t.substring(0,subChar);subChar--;if(subChar<0){subDeleting=false;subIdx=(subIdx+1)%subtitles.length;setTimeout(typeSubtitle,500);return}}
+  else{el.textContent=t.substring(0,subChar+1);subChar++;if(subChar>=t.length){subDeleting=true;setTimeout(typeSubtitle,2000);return}}
+  setTimeout(typeSubtitle,subDeleting?30:80);
+}
+setTimeout(typeSubtitle,1500);
+
+
+document.getElementById("adminOverlay").addEventListener("click",function(e){if(e.target===this&&!document.getElementById("pwInput"))closeAdmin()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAdmin()});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/highlight.min.js"></script>
+</body>
+</html>
